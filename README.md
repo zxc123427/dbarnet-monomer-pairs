@@ -24,3 +24,19 @@ python scripts/plot_results.py
 - **[Figures](figures/)** contains PNG and editable SVG figures. The forecast panels show model estimates grouped by combination size, cell context and dose. The selected compounds differ across group sizes, so these curves cannot isolate the effect of adding a compound.
 
 ![Predicted combination responses by dose and cell context](figures/combination-forecasts.png)
+
+## Figures from the feasibility report
+
+Run `python scripts/plot_report_figures.py` to regenerate these PNG and SVG panels from the released tables.
+
+**Baseline comparison.** Held-out MAE and total-response Spearman correlation on five inflammatory axes and across all axes. Each model uses its available predictions. The endpoint-mean baseline covers 198 of 221 observations and has no evaluable NF-κB predictions.
+
+![Baseline comparison](figures/baseline-comparison.png)
+
+**Prediction agreement.** Each point is one observation, with predictions averaged over three seeds. The diagonal marks exact agreement and the shaded band spans ±0.5 log₂ units. Overall MAE is 0.450 and Spearman correlation is 0.738.
+
+![Measured and predicted responses](figures/prediction-agreement.png)
+
+**Compound response matrix.** Values are predicted log₂ responses averaged over two cell contexts and three doses per member (1, 10 and 25 µM). Each group averages its constituent compound combinations equally. The right panel averages each selected pair across all six axes. More negative values indicate stronger predicted suppression. These outputs support experimental prioritization, and the study did not measure mucosal permeability in this comparison.
+
+![Compound groups and representative pairs](figures/compound-response-matrix.png)
